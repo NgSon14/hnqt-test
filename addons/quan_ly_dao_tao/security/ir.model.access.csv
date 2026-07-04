@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_dao_tao_khoa_hoc,dao_tao_khoa_hoc,model_dao_tao_khoa_hoc,base.group_user,1,1,1,1
+access_dao_tao_dang_ky,dao_tao_dang_ky,model_dao_tao_dang_ky,base.group_user,1,1,1,1
+access_dao_tao_chung_chi,dao_tao_chung_chi,model_dao_tao_chung_chi,base.group_user,1,1,1,1

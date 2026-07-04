@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Tree View -->
+    <record id="view_dao_tao_khoa_hoc_tree" model="ir.ui.view">
+        <field name="name">dao.tao.khoa.hoc.tree</field>
+        <field name="model">dao_tao_khoa_hoc</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="ma_khoa_hoc"/>
+                <field name="ten_khoa_hoc"/>
+                <field name="giang_vien"/>
+                <field name="ngay_bat_dau"/>
+                <field name="ngay_ket_thuc"/>
+                <field name="so_luong_dang_ky"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_dao_tao_khoa_hoc_form" model="ir.ui.view">
+        <field name="name">dao.tao.khoa.hoc.form</field>
+        <field name="model">dao_tao_khoa_hoc</field>
+        <field name="arch" type="xml">
+            <form>
+
+                <header>
+
+                    <button
+                        name="action_bat_dau"
+                        string="Bắt đầu"
+                        type="object"
+                        states="sap_dien_ra"
+                        class="btn-primary"/>
+
+                    <button
+                        name="action_hoan_thanh"
+                        string="Hoàn thành"
+                        type="object"
+                        states="dang_dien_ra"
+                        class="btn-success"/>
+
+                    <button
+                        name="action_huy"
+                        string="Hủy"
+                        type="object"
+                        states="sap_dien_ra,dang_dien_ra"
+                        class="btn-danger"/>
+
+                    <field
+                        name="state"
+                        widget="statusbar"
+                        statusbar_visible="sap_dien_ra,dang_dien_ra,hoan_thanh,huy"/>
+
+                </header>
+
+                <sheet>
+
+                    <group>
+
+                        <group>
+                            <field name="ma_khoa_hoc" readonly="1"/>
+                            <field name="ten_khoa_hoc"/>
+                            <field name="giang_vien"/>
+                            <field name="dia_diem"/>
+                        </group>
+
+                        <group>
+                            <field name="ngay_bat_dau"/>
+                            <field name="ngay_ket_thuc"/>
+                            <field name="so_luong_toi_da"/>
+                            <field name="so_luong_dang_ky" readonly="1"/>
+                        </group>
+
+                    </group>
+
+                    <notebook>
+
+                        <page string="Mô tả">
+                            <field name="mo_ta"/>
+                        </page>
+
+                        <page string="Danh sách đăng ký">
+
+                            <field name="dang_ky_ids">
+
+                                <tree>
+                                    <field name="nhan_vien_id"/>
+                                    <field name="trang_thai"/>
+                                    <field name="diem"/>
+                                    <field name="ket_qua"/>
+                                </tree>
+
+                            </field>
+
+                        </page>
+
+                    </notebook>
+
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+
+</odoo>

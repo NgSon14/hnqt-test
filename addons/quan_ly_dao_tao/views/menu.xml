@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ACTION -->
+
+    <record id="action_dao_tao_khoa_hoc" model="ir.actions.act_window">
+        <field name="name">Khóa học</field>
+        <field name="res_model">dao_tao_khoa_hoc</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_dao_tao_dang_ky" model="ir.actions.act_window">
+        <field name="name">Đăng ký đào tạo</field>
+        <field name="res_model">dao_tao_dang_ky</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_dao_tao_chung_chi" model="ir.actions.act_window">
+        <field name="name">Chứng chỉ</field>
+        <field name="res_model">dao_tao_chung_chi</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- MENU -->
+
+    <menuitem
+        id="menu_dao_tao_root"
+        name="Quản lý đào tạo"
+        sequence="50"/>
+
+    <menuitem
+        id="menu_dao_tao_khoa_hoc"
+        parent="menu_dao_tao_root"
+        action="action_dao_tao_khoa_hoc"
+        name="Khóa học"
+        sequence="1"/>
+
+    <menuitem
+        id="menu_dao_tao_dang_ky"
+        parent="menu_dao_tao_root"
+        action="action_dao_tao_dang_ky"
+        name="Đăng ký đào tạo"
+        sequence="2"/>
+
+    <menuitem
+        id="menu_dao_tao_chung_chi"
+        parent="menu_dao_tao_root"
+        action="action_dao_tao_chung_chi"
+        name="Chứng chỉ"
+        sequence="3"/>
+
+</odoo>

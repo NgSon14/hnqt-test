@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_nhan_vien_form_extend_dao_tao"
+            model="ir.ui.view">
+
+        <field name="name">nhan_vien.form.dao_tao</field>
+        <field name="model">nhan_vien</field>
+
+        <field name="inherit_id"
+               ref="nhan_su.view_nhan_vien_form"/>
+
+        <field name="arch" type="xml">
+
+            <xpath expr="//sheet" position="inside">
+
+                <notebook>
+
+                    <page string="Đào tạo">
+
+                        <group>
+
+                            <group>
+                                <field name="so_khoa_hoc" readonly="1"/>
+                                <field name="so_chung_chi" readonly="1"/>
+                            </group>
+
+                        </group>
+
+                        <group>
+
+                            <field name="dang_ky_dao_tao_ids">
+
+                                <tree>
+
+                                    <field name="khoa_hoc_id"/>
+
+                                    <field name="trang_thai"/>
+
+                                    <field name="ket_qua"/>
+
+                                </tree>
+
+                            </field>
+
+                        </group>
+
+                        <group>
+
+                            <field name="chung_chi_ids">
+
+                                <tree>
+
+                                    <field name="ten_chung_chi"/>
+
+                                    <field name="ngay_cap"/>
+
+                                    <field name="trang_thai"/>
+
+                                </tree>
+
+                            </field>
+
+                        </group>
+
+                    </page>
+
+                </notebook>
+
+            </xpath>
+
+        </field>
+
+    </record>
+
+</odoo>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_dao_tao_chung_chi_tree" model="ir.ui.view">
+        <field name="name">dao.tao.chung.chi.tree</field>
+        <field name="model">dao_tao_chung_chi</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="ma_chung_chi"/>
+                <field name="ten_chung_chi"/>
+                <field name="nhan_vien_id"/>
+                <field name="ngay_cap"/>
+                <field name="trang_thai"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_dao_tao_chung_chi_form" model="ir.ui.view">
+        <field name="name">dao.tao.chung.chi.form</field>
+        <field name="model">dao_tao_chung_chi</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+
+                    <group>
+
+                        <group>
+                            <field name="ma_chung_chi" readonly="1"/>
+                            <field name="ten_chung_chi"/>
+                            <field name="nhan_vien_id"/>
+                            <field name="khoa_hoc_id"/>
+                        </group>
+
+                        <group>
+                            <field name="ngay_cap"/>
+                            <field name="ngay_het_han"/>
+                            <field name="trang_thai"/>
+                        </group>
+
+                    </group>
+
+                    <group>
+                        <field name="ghi_chu"/>
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

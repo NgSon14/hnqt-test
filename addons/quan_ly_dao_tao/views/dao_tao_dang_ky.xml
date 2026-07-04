@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_dao_tao_dang_ky_tree" model="ir.ui.view">
+        <field name="name">dao.tao.dang.ky.tree</field>
+        <field name="model">dao_tao_dang_ky</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="ma_dang_ky"/>
+                <field name="nhan_vien_id"/>
+                <field name="khoa_hoc_id"/>
+                <field name="ngay_dang_ky"/>
+                <field name="trang_thai"/>
+                <field name="ket_qua"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_dao_tao_dang_ky_form" model="ir.ui.view">
+        <field name="name">dao.tao.dang.ky.form</field>
+        <field name="model">dao_tao_dang_ky</field>
+        <field name="arch" type="xml">
+            <form>
+
+                <header>
+
+                    <button name="action_duyet"
+                            string="Duyệt"
+                            type="object"
+                            states="cho_duyet"/>
+
+                    <button name="action_bat_dau"
+                            string="Bắt đầu học"
+                            type="object"
+                            states="da_duyet"/>
+
+                    <button name="action_hoan_thanh"
+                            string="Hoàn thành"
+                            type="object"
+                            states="dang_hoc"/>
+
+                    <button name="action_huy"
+                            string="Hủy"
+                            type="object"/>
+
+                    <field name="trang_thai"
+                           widget="statusbar"/>
+
+                </header>
+
+                <sheet>
+
+                    <group>
+
+                        <group>
+                            <field name="ma_dang_ky" readonly="1"/>
+                            <field name="nhan_vien_id"/>
+                            <field name="khoa_hoc_id"/>
+                        </group>
+
+                        <group>
+                            <field name="ngay_dang_ky"/>
+                            <field name="diem"/>
+                            <field name="ket_qua" readonly="1"/>
+                        </group>
+
+                    </group>
+
+                    <group>
+                        <field name="ghi_chu"/>
+                    </group>
+
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+
+</odoo>
