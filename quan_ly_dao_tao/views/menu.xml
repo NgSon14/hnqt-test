@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menu chính -->
+    <menuitem id="menu_dao_tao_root" 
+              name="Đào tạo" 
+              sequence="10"
+              web_icon="base:icon-trophy"/>
+    
+    <!-- Menu con -->
+    <menuitem id="menu_dao_tao_khoa_hoc" 
+              name="Khóa học" 
+              parent="menu_dao_tao_root"
+              action="action_dao_tao_khoa_hoc"
+              sequence="10"/>
+    
+    <menuitem id="menu_dao_tao_dang_ky" 
+              name="Đăng ký đào tạo" 
+              parent="menu_dao_tao_root"
+              action="action_dao_tao_dang_ky"
+              sequence="20"/>
+    
+    <menuitem id="menu_dao_tao_chung_chi" 
+              name="Chứng chỉ" 
+              parent="menu_dao_tao_root"
+              action="action_dao_tao_chung_chi"
+              sequence="30"/>
+    
+    <menuitem id="menu_dao_tao_config" 
+              name="Cấu hình" 
+              parent="menu_dao_tao_root"
+              sequence="40"/>
+</odoo>

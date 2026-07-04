@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Mở rộng form nhân viên -->
+    <record id="view_nhan_su_nhan_vien_extend_form" model="ir.ui.view">
+        <field name="name">nhan.su.nhan.vien.extend.form</field>
+        <field name="model">nhan.su.nhan.vien</field>
+        <field name="inherit_id" ref="nhan_su.view_nhan_su_nhan_vien_form"/>
+        <field name="arch" type="xml">
+            <notebook position="inside">
+                <page string="Đào tạo" name="dao_tao_page">
+                    <group string="Thống kê">
+                        <group>
+                            <field name="so_luong_khoa_hoc_da_hoan_thanh" nolabel="1"/>
+                        </group>
+                        <group>
+                            <field name="so_luong_khoa_hoc_dang_hoc" nolabel="1"/>
+                        </group>
+                        <group>
+                            <field name="so_luong_chung_chi" nolabel="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Đăng ký đào tạo">
+                            <field name="dang_ky_ids">
+                                <tree string="Danh sách đăng ký">
+                                    <field name="khoa_hoc_id"/>
+                                    <field name="ngay_dang_ky"/>
+                                    <field name="trang_thai" widget="badge"/>
+                                    <field name="diem_so"/>
+                                    <field name="ket_qua" widget="badge"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Chứng chỉ">
+                            <field name="chung_chi_ids">
+                                <tree string="Danh sách chứng chỉ">
+                                    <field name="name"/>
+                                    <field name="khoa_hoc_id"/>
+                                    <field name="ngay_cap"/>
+                                    <field name="ngay_het_han"/>
+                                    <field name="trang_thai" widget="badge"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </page>
+            </notebook>
+        </field>
+    </record>
+</odoo>

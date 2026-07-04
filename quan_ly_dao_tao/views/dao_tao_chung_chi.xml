@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Action -->
+    <record id="action_dao_tao_chung_chi" model="ir.actions.act_window">
+        <field name="name">Chứng chỉ</field>
+        <field name="res_model">dao.tao.chung.chi</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Quản lý chứng chỉ đào tạo
+            </p>
+        </field>
+    </record>
+
+    <!-- Tree view -->
+    <record id="view_dao_tao_chung_chi_tree" model="ir.ui.view">
+        <field name="name">dao.tao.chung.chi.tree</field>
+        <field name="model">dao.tao.chung.chi</field>
+        <field name="arch" type="xml">
+            <tree string="Danh sách chứng chỉ">
+                <field name="name"/>
+                <field name="nhan_vien_id"/>
+                <field name="khoa_hoc_id"/>
+                <field name="ngay_cap"/>
+                <field name="ngay_het_han"/>
+                <field name="diem_so"/>
+                <field name="trang_thai" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form view -->
+    <record id="view_dao_tao_chung_chi_form" model="ir.ui.view">
+        <field name="name">dao.tao.chung.chi.form</field>
+        <field name="model">dao.tao.chung.chi</field>
+        <field name="arch" type="xml">
+            <form string="Chứng chỉ">
+                <header>
+                    <button name="action_revoke" string="Thu hồi" type="object" states="active" class="btn-danger"/>
+                    <field name="trang_thai" widget="statusbar" statusbar_visible="active,expired,revoked"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Mã chứng chỉ..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="nhan_vien_id" options="{'no_create': True}"/>
+                            <field name="khoa_hoc_id" options="{'no_create': True}"/>
+                            <field name="ngay_cap"/>
+                        </group>
+                        <group>
+                            <field name="ngay_het_han"/>
+                            <field name="diem_so"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="ghi_chu"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Action -->
+    <record id="action_dao_tao_dang_ky" model="ir.actions.act_window">
+        <field name="name">Đăng ký đào tạo</field>
+        <field name="res_model">dao.tao.dang.ky</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Đăng ký đào tạo cho nhân viên
+            </p>
+        </field>
+    </record>
+
+    <!-- Tree view -->
+    <record id="view_dao_tao_dang_ky_tree" model="ir.ui.view">
+        <field name="name">dao.tao.dang.ky.tree</field>
+        <field name="model">dao.tao.dang.ky</field>
+        <field name="arch" type="xml">
+            <tree string="Danh sách đăng ký">
+                <field name="nhan_vien_id"/>
+                <field name="khoa_hoc_id"/>
+                <field name="ngay_dang_ky"/>
+                <field name="trang_thai" widget="badge"/>
+                <field name="diem_so"/>
+                <field name="ket_qua" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form view -->
+    <record id="view_dao_tao_dang_ky_form" model="ir.ui.view">
+        <field name="name">dao.tao.dang.ky.form</field>
+        <field name="model">dao.tao.dang.ky</field>
+        <field name="arch" type="xml">
+            <form string="Đăng ký đào tạo">
+                <header>
+                    <button name="action_confirm" string="Xác nhận" type="object" states="draft" class="btn-primary"/>
+                    <button name="action_in_progress" string="Đang học" type="object" states="confirmed" class="btn-warning"/>
+                    <button name="action_complete" string="Hoàn thành" type="object" states="in_progress" class="btn-success"/>
+                    <button name="action_cancel" string="Hủy" type="object" states="draft,confirmed,in_progress" class="btn-danger"/>
+                    <field name="trang_thai" widget="statusbar" statusbar_visible="draft,confirmed,in_progress,completed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="nhan_vien_id" placeholder="Chọn nhân viên..." options="{'no_create': True}"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="khoa_hoc_id" options="{'no_create': True}"/>
+                            <field name="ngay_dang_ky"/>
+                            <field name="ngay_hoan_thanh"/>
+                        </group>
+                        <group>
+                            <field name="diem_so"/>
+                            <field name="ket_qua" widget="radio"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="ghi_chu"/>
+                    </group>
+                    <group string="Chứng chỉ" attrs="{'invisible': [('chung_chi_id', '=', False)]}">
+                        <field name="chung_chi_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

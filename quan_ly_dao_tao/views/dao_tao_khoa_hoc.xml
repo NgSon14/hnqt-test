@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Action -->
+    <record id="action_dao_tao_khoa_hoc" model="ir.actions.act_window">
+        <field name="name">Khóa học</field>
+        <field name="res_model">dao.tao.khoa.hoc</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo khóa học đào tạo mới
+            </p>
+        </field>
+    </record>
+
+    <!-- Tree view -->
+    <record id="view_dao_tao_khoa_hoc_tree" model="ir.ui.view">
+        <field name="name">dao.tao.khoa.hoc.tree</field>
+        <field name="model">dao.tao.khoa.hoc</field>
+        <field name="arch" type="xml">
+            <tree string="Danh sách khóa học">
+                <field name="ma_khoa_hoc"/>
+                <field name="name"/>
+                <field name="ngay_bat_dau"/>
+                <field name="ngay_ket_thuc"/>
+                <field name="so_luong_da_dang_ky"/>
+                <field name="so_luong_hoc_vien"/>
+                <field name="trang_thai" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form view -->
+    <record id="view_dao_tao_khoa_hoc_form" model="ir.ui.view">
+        <field name="name">dao.tao.khoa.hoc.form</field>
+        <field name="model">dao.tao.khoa.hoc</field>
+        <field name="arch" type="xml">
+            <form string="Khóa học">
+                <header>
+                    <button name="action_open" string="Mở" type="object" states="draft" class="btn-primary"/>
+                    <button name="action_done" string="Kết thúc" type="object" states="open" class="btn-success"/>
+                    <button name="action_cancel" string="Hủy" type="object" states="draft,open" class="btn-danger"/>
+                    <button name="action_draft" string="Nháp" type="object" states="cancel" class="btn-secondary"/>
+                    <field name="trang_thai" widget="statusbar" statusbar_visible="draft,open,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Tên khóa học..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="ma_khoa_hoc"/>
+                            <field name="ngay_bat_dau"/>
+                            <field name="ngay_ket_thuc"/>
+                        </group>
+                        <group>
+                            <field name="so_luong_hoc_vien"/>
+                            <field name="so_luong_da_dang_ky"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="mo_ta" nolabel="1" placeholder="Mô tả chi tiết..."/>
+                    </group>
+                    <notebook>
+                        <page string="Đăng ký">
+                            <field name="dang_ky_ids">
+                                <tree string="Danh sách đăng ký">
+                                    <field name="nhan_vien_id"/>
+                                    <field name="ngay_dang_ky"/>
+                                    <field name="trang_thai" widget="badge"/>
+                                    <field name="diem_so"/>
+                                    <field name="ket_qua" widget="badge"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

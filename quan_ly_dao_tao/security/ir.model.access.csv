@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_dao_tao_khoa_hoc_user,dao.tao.khoa.hoc.user,model_dao_tao_khoa_hoc,base.group_user,1,0,0,0
+access_dao_tao_khoa_hoc_manager,dao.tao.khoa.hoc.manager,model_dao_tao_khoa_hoc,base.group_system,1,1,1,1
+access_dao_tao_dang_ky_user,dao.tao.dang.ky.user,model_dao_tao_dang_ky,base.group_user,1,1,1,1
+access_dao_tao_dang_ky_manager,dao.tao.dang.ky.manager,model_dao_tao_dang_ky,base.group_system,1,1,1,1
+access_dao_tao_chung_chi_user,dao.tao.chung.chi.user,model_dao_tao_chung_chi,base.group_user,1,1,0,0
+access_dao_tao_chung_chi_manager,dao.tao.chung.chi.manager,model_dao_tao_chung_chi,base.group_system,1,1,1,1
